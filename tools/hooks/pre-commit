@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Fast gate: lint and format-check what is staged, nothing else.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+RUFF=.venv/bin/ruff
+# A worktree has no .venv of its own.
+[ -x "$RUFF" ] || RUFF="$(git rev-parse --git-common-dir)/../.venv/bin/ruff"
+[ -x "$RUFF" ] || RUFF=$(command -v ruff || true)
+if [ -z "$RUFF" ]; then
+    echo "pre-commit: ruff not found." >&2
+    echo "  .venv/bin/pip install -e '.[dev]'" >&2
+    echo "  (or --no-verify, if you mean it)" >&2
+    exit 1
+fi
+case "$RUFF" in /*) ;; *) RUFF="$PWD/$RUFF" ;; esac
+
+# Only staged .py files, only those that still exist (not deletions), and only
+# under the directories `make lint` covers.
+mapfile -t files < <(
+    git diff --cached --name-only --diff-filter=ACMR -- src tests tools \
+        | grep '\.py$' || true
+)
+[ ${#files[@]} -eq 0 ] && exit 0
+
+# What is staged, not what is on disk: a file can be partly staged.
+STAGE=$(mktemp -d)
+trap 'rm -rf "$STAGE"' EXIT
+for f in "${files[@]}"; do
+    mkdir -p "$STAGE/$(dirname "$f")"
+    git show ":$f" > "$STAGE/$f"
+done
+cp pyproject.toml "$STAGE/" 2>/dev/null || true
+
+if ! (cd "$STAGE" && "$RUFF" check "${files[@]}"); then
+    echo >&2
+    echo "pre-commit: ruff check failed on the STAGED content. Fix, or:" >&2
+    echo "  $RUFF check --fix ${files[*]}" >&2
+    exit 1
+fi
+
+# Format too.
+if ! (cd "$STAGE" && "$RUFF" format --check "${files[@]}"); then
+    echo >&2
+    echo "pre-commit: formatting on the STAGED content. Run:" >&2
+    echo "  $RUFF format ${files[*]}" >&2
+    exit 1
+fi

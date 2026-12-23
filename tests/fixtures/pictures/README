@@ -1,0 +1,8 @@
+Pictures for tests/test_picture.py and tests/test_media_pty.py.
+
+chart.png        matplotlib's defaults, 1200x800 RGBA: two lines, bars, a
+                 grid and a legend.
+chart-clear.png  the same chart saved with transparent=True.
+screenshot.png   an application window drawn with Pillow and DejaVu Sans.
+photo.png        scikit-image's `astronaut`, a NASA photograph released
+                 into the public domain, shrunk to 192x192.

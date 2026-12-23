@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work as the documentation says
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest prompt or commands that show it.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `yvsai --version`, and whether it came from npm or from source.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Distribution, terminal, and the provider or local model in use.
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor report
+      description: The output of `yvsai doctor -v`. Read it before pasting, and remove anything private.
+      render: text

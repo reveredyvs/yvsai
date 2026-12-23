@@ -1,0 +1,788 @@
+[
+ {
+  "id": "not_found_typo",
+  "cmd": "pyhton --version",
+  "code": 127,
+  "output": "/bin/bash: line 1: pyhton: command not found\n"
+ },
+ {
+  "id": "not_found_typo2",
+  "cmd": "gti status",
+  "code": 127,
+  "output": "/bin/bash: line 1: gti: command not found\n"
+ },
+ {
+  "id": "not_found_pkg",
+  "cmd": "unzip -l foo.zip",
+  "code": 9,
+  "output": "unzip:  cannot find or open foo.zip, foo.zip.zip or foo.zip.ZIP.\n"
+ },
+ {
+  "id": "not_found_python",
+  "cmd": "python --version",
+  "code": 127,
+  "output": "/bin/bash: line 1: python: command not found\n"
+ },
+ {
+  "id": "noexec",
+  "cmd": "./noexec.sh",
+  "code": 126,
+  "output": "/bin/bash: line 1: ./noexec.sh: Permission denied\n"
+ },
+ {
+  "id": "noexec_bin",
+  "cmd": "/etc/hostname",
+  "code": 126,
+  "output": "/bin/bash: line 1: /etc/hostname: Permission denied\n"
+ },
+ {
+  "id": "perm_read",
+  "cmd": "cat noperm.txt",
+  "code": 1,
+  "output": "cat: noperm.txt: Permission denied\n"
+ },
+ {
+  "id": "perm_write_etc",
+  "cmd": "echo x > /etc/shellkb-test-file",
+  "code": 1,
+  "output": "/bin/bash: line 1: /etc/shellkb-test-file: Permission denied\n"
+ },
+ {
+  "id": "bad_shebang",
+  "cmd": "./badshebang.sh",
+  "code": 127,
+  "output": "/bin/bash: line 1: ./badshebang.sh: cannot execute: required file not found\n"
+ },
+ {
+  "id": "crlf_shebang",
+  "cmd": "./crlf.sh",
+  "code": 127,
+  "output": "/bin/bash: line 1: ./crlf.sh: cannot execute: required file not found\n"
+ },
+ {
+  "id": "exec_format",
+  "cmd": "./notascript.sh",
+  "code": 126,
+  "output": "/bin/bash: line 1: ./notascript.sh: cannot execute binary file: Exec format error\n"
+ },
+ {
+  "id": "cat_dir",
+  "cmd": "cat adir",
+  "code": 1,
+  "output": "cat: adir: Is a directory\n"
+ },
+ {
+  "id": "grep_dir_no_r",
+  "cmd": "grep alpha adir",
+  "code": 2,
+  "output": "grep: adir: Is a directory\n"
+ },
+ {
+  "id": "redirect_to_dir",
+  "cmd": "echo hi > adir",
+  "code": 1,
+  "output": "/bin/bash: line 1: adir: Is a directory\n"
+ },
+ {
+  "id": "cd_to_file",
+  "cmd": "cd afile.txt",
+  "code": 1,
+  "output": "/bin/bash: line 1: cd: afile.txt: Not a directory\n"
+ },
+ {
+  "id": "cd_nonexistent",
+  "cmd": "cd /nosuchdir",
+  "code": 1,
+  "output": "/bin/bash: line 1: cd: /nosuchdir: No such file or directory\n"
+ },
+ {
+  "id": "no_such_file",
+  "cmd": "cat nosuchfile.txt",
+  "code": 1,
+  "output": "cat: nosuchfile.txt: No such file or directory\n"
+ },
+ {
+  "id": "no_such_file_ls",
+  "cmd": "ls nosuchfile.txt",
+  "code": 2,
+  "output": "ls: cannot access 'nosuchfile.txt': No such file or directory\n"
+ },
+ {
+  "id": "glob_no_match",
+  "cmd": "ls *.nomatch",
+  "code": 2,
+  "output": "ls: cannot access '*.nomatch': No such file or directory\n"
+ },
+ {
+  "id": "glob_no_match_cat",
+  "cmd": "cat *.nomatch",
+  "code": 1,
+  "output": "cat: '*.nomatch': No such file or directory\n"
+ },
+ {
+  "id": "cp_dir_no_r",
+  "cmd": "cp adir adir2",
+  "code": 1,
+  "output": "cp: -r not specified; omitting directory 'adir'\n"
+ },
+ {
+  "id": "rm_dir_no_r",
+  "cmd": "rm adir",
+  "code": 1,
+  "output": "rm: cannot remove 'adir': Is a directory\n"
+ },
+ {
+  "id": "rmdir_not_empty",
+  "cmd": "rmdir fulldir",
+  "code": 1,
+  "output": "rmdir: failed to remove 'fulldir': Directory not empty\n"
+ },
+ {
+  "id": "mkdir_exists",
+  "cmd": "mkdir adir",
+  "code": 1,
+  "output": "mkdir: cannot create directory 'adir': File exists\n"
+ },
+ {
+  "id": "mkdir_no_parent",
+  "cmd": "mkdir a/b/c",
+  "code": 1,
+  "output": "mkdir: cannot create directory 'a/b/c': No such file or directory\n"
+ },
+ {
+  "id": "find_exec_no_semicolon",
+  "cmd": "find . -name '*.txt' -exec ls {}",
+  "code": 1,
+  "output": "find: missing argument to `-exec'\n"
+ },
+ {
+  "id": "find_bad_predicate",
+  "cmd": "find . -name '*.txt' -printf",
+  "code": 1,
+  "output": "find: missing argument to `-printf'\n"
+ },
+ {
+  "id": "sed_unterminated",
+  "cmd": "sed 's/a/b' afile.txt",
+  "code": 1,
+  "output": "sed: -e expression #1, char 5: unterminated `s' command\n"
+ },
+ {
+  "id": "sed_unknown_cmd",
+  "cmd": "sed 'q/foo/' afile.txt",
+  "code": 1,
+  "output": "sed: -e expression #1, char 2: extra characters after command\n"
+ },
+ {
+  "id": "sed_no_file",
+  "cmd": "sed 's/a/b/' nosuchfile.txt",
+  "code": 2,
+  "output": "sed: can't read nosuchfile.txt: No such file or directory\n"
+ },
+ {
+  "id": "awk_syntax",
+  "cmd": "awk '{print $1' afile.txt",
+  "code": 2,
+  "output": "awk: line 2: missing } near end of file\n"
+ },
+ {
+  "id": "awk_no_file",
+  "cmd": "awk '{print}' nosuchfile.txt",
+  "code": 2,
+  "output": "awk: cannot open \"nosuchfile.txt\" (No such file or directory)\n"
+ },
+ {
+  "id": "unmatched_quote",
+  "cmd": "echo 'unterminated",
+  "code": 2,
+  "output": "/bin/bash: -c: line 1: unexpected EOF while looking for matching `''\n"
+ },
+ {
+  "id": "unmatched_paren",
+  "cmd": "echo $(ls",
+  "code": 2,
+  "output": "/bin/bash: -c: line 2: unexpected EOF while looking for matching `)'\n"
+ },
+ {
+  "id": "syntax_near_token",
+  "cmd": "if true; echo hi; fi",
+  "code": 2,
+  "output": "/bin/bash: -c: line 1: syntax error near unexpected token `fi'\n/bin/bash: -c: line 1: `if true; echo hi; fi'\n"
+ },
+ {
+  "id": "heredoc_unterminated",
+  "cmd": "cat <<EOF\nhello\n",
+  "code": 0,
+  "output": "hello\n/bin/bash: line 2: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\n"
+ },
+ {
+  "id": "ambiguous_redirect",
+  "cmd": "echo hi > $UNSET_VAR_XYZ",
+  "code": 1,
+  "output": "/bin/bash: line 1: $UNSET_VAR_XYZ: ambiguous redirect\n"
+ },
+ {
+  "id": "test_unary",
+  "cmd": "[ $UNSET_VAR_XYZ = foo ]",
+  "code": 2,
+  "output": "/bin/bash: line 1: [: =: unary operator expected\n"
+ },
+ {
+  "id": "test_too_many_args",
+  "cmd": "[ a b c ]",
+  "code": 2,
+  "output": "/bin/bash: line 1: [: b: binary operator expected\n"
+ },
+ {
+  "id": "sigint",
+  "cmd": "kill -INT $$",
+  "code": -2,
+  "output": ""
+ },
+ {
+  "id": "sigkill",
+  "cmd": "kill -KILL $$",
+  "code": -9,
+  "output": ""
+ },
+ {
+  "id": "sigterm",
+  "cmd": "kill -TERM $$",
+  "code": -15,
+  "output": ""
+ },
+ {
+  "id": "sigsegv",
+  "cmd": "kill -SEGV $$",
+  "code": -11,
+  "output": ""
+ },
+ {
+  "id": "sigpipe_broken",
+  "cmd": "yes | head -1; exit ${PIPESTATUS[0]}",
+  "code": 141,
+  "output": "y\n"
+ },
+ {
+  "id": "grep_no_match",
+  "cmd": "grep zzzznotthere afile.txt",
+  "code": 1,
+  "output": ""
+ },
+ {
+  "id": "tar_no_file",
+  "cmd": "tar -tf nosuchfile.tar",
+  "code": 2,
+  "output": "tar: nosuchfile.tar: Cannot open: No such file or directory\ntar: Error is not recoverable: exiting now\n"
+ },
+ {
+  "id": "tar_not_archive",
+  "cmd": "tar -tf afile.txt",
+  "code": 2,
+  "output": "tar: This does not look like a tar archive\ntar: Exiting with failure status due to previous errors\n"
+ },
+ {
+  "id": "ln_exists",
+  "cmd": "ln -s afile.txt afile.txt",
+  "code": 1,
+  "output": "ln: failed to create symbolic link 'afile.txt': File exists\n"
+ },
+ {
+  "id": "chmod_missing",
+  "cmd": "chmod 755 nosuchfile.txt",
+  "code": 1,
+  "output": "chmod: cannot access 'nosuchfile.txt': No such file or directory\n"
+ },
+ {
+  "id": "make_no_makefile",
+  "cmd": "make",
+  "code": 2,
+  "output": "make: *** No targets specified and no makefile found.  Stop.\n"
+ },
+ {
+  "id": "git_not_repo",
+  "cmd": "git status",
+  "code": 128,
+  "output": "fatal: not a git repository (or any of the parent directories): .git\n"
+ },
+ {
+  "id": "git_bad_subcmd",
+  "cmd": "git statuss",
+  "code": 1,
+  "output": "git: 'statuss' is not a git command. See 'git --help'.\n\nThe most similar command is\n\tstatus\n"
+ },
+ {
+  "id": "readonly_fs",
+  "cmd": "touch /proc/shellkb-test",
+  "code": 1,
+  "output": "touch: cannot touch '/proc/shellkb-test': No such file or directory\n"
+ },
+ {
+  "id": "too_many_symlinks",
+  "cmd": "cat loop",
+  "code": 1,
+  "output": "cat: loop: Too many levels of symbolic links\n"
+ },
+ {
+  "id": "var_unbound",
+  "cmd": "set -u; echo $UNSET_VAR_XYZ",
+  "code": 127,
+  "output": "/bin/bash: line 1: UNSET_VAR_XYZ: unbound variable\n"
+ },
+ {
+  "id": "pipefail_hidden",
+  "cmd": "set -o pipefail; false | true",
+  "code": 1,
+  "output": ""
+ },
+ {
+  "id": "dir_not_dir",
+  "cmd": "ls afile.txt/sub",
+  "code": 2,
+  "output": "ls: cannot access 'afile.txt/sub': Not a directory\n"
+ },
+ {
+  "id": "mv_no_target",
+  "cmd": "mv afile.txt /nosuchdir/x",
+  "code": 1,
+  "output": "mv: cannot move 'afile.txt' to '/nosuchdir/x': No such file or directory\n"
+ },
+ {
+  "id": "head_dir",
+  "cmd": "head adir",
+  "code": 1,
+  "output": "head: error reading 'adir': Is a directory\n"
+ },
+ {
+  "id": "wc_dir",
+  "cmd": "wc adir",
+  "code": 1,
+  "output": "      0       0       0 adir\nwc: adir: Is a directory\n"
+ },
+ {
+  "id": "diff_missing",
+  "cmd": "diff afile.txt nosuchfile.txt",
+  "code": 2,
+  "output": "diff: nosuchfile.txt: No such file or directory\n"
+ },
+ {
+  "id": "sort_missing",
+  "cmd": "sort nosuchfile.txt",
+  "code": 2,
+  "output": "sort: cannot read: nosuchfile.txt: No such file or directory\n"
+ },
+ {
+  "id": "touch_no_parent",
+  "cmd": "touch /nosuchdir/x",
+  "code": 1,
+  "output": "touch: cannot touch '/nosuchdir/x': No such file or directory\n"
+ },
+ {
+  "id": "xargs_no_cmd",
+  "cmd": "echo a | xargs --nosuchflag",
+  "code": 1,
+  "output": "xargs: unrecognized option '--nosuchflag'\nTry 'xargs --help' for more information.\n"
+ },
+ {
+  "id": "invalid_option",
+  "cmd": "ls --nosuchoption",
+  "code": 2,
+  "output": "ls: unrecognized option '--nosuchoption'\nTry 'ls --help' for more information.\n"
+ },
+ {
+  "id": "invalid_option_short",
+  "cmd": "df -2",
+  "code": 1,
+  "output": "df: invalid option -- '2'\nTry 'df --help' for more information.\n"
+ },
+ {
+  "id": "kill_no_such_pid",
+  "cmd": "kill 999999",
+  "code": 1,
+  "output": "/bin/bash: line 1: kill: (999999) - No such process\n"
+ },
+ {
+  "id": "bad_arith",
+  "cmd": "echo $((1/0))",
+  "code": 1,
+  "output": "/bin/bash: line 1: 1/0: division by 0 (error token is \"0\")\n"
+ },
+ {
+  "id": "bash_nosuchfile",
+  "cmd": "bash nosuchscript.sh",
+  "code": 127,
+  "output": "bash: nosuchscript.sh: No such file or directory\n"
+ },
+ {
+  "id": "source_nosuchfile",
+  "cmd": "source nosuchscript.sh",
+  "code": 1,
+  "output": "/bin/bash: line 1: nosuchscript.sh: No such file or directory\n"
+ },
+ {
+  "id": "nonexistent_cmd_in_pipe",
+  "cmd": "cat afile.txt | nosuchcmd",
+  "code": 127,
+  "output": "/bin/bash: line 1: nosuchcmd: command not found\n"
+ },
+ {
+  "id": "missing_fd",
+  "cmd": "fd --version",
+  "code": 127,
+  "output": "/bin/bash: line 1: fd: command not found\n"
+ },
+ {
+  "id": "missing_bat",
+  "cmd": "bat file.txt",
+  "code": 127,
+  "output": "/bin/bash: line 1: bat: command not found\n"
+ },
+ {
+  "id": "missing_http",
+  "cmd": "http example.com",
+  "code": -1,
+  "output": "<timeout>"
+ },
+ {
+  "id": "missing_ag",
+  "cmd": "ag pattern .",
+  "code": 127,
+  "output": "/bin/bash: line 1: ag: command not found\n"
+ },
+ {
+  "id": "missing_docker",
+  "cmd": "docker ps",
+  "code": 0,
+  "output": "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES\n"
+ },
+ {
+  "id": "missing_kubectl",
+  "cmd": "kubectl get pods",
+  "code": 127,
+  "output": "/bin/bash: line 1: kubectl: command not found\n"
+ },
+ {
+  "id": "pip_externally_mgd",
+  "cmd": "pip3 install --user requests 2>&1 | head -20; exit ${PIPESTATUS[0]}",
+  "code": 1,
+  "output": "error: externally-managed-environment\n\n× This environment is externally managed\n╰─> To install Python packages system-wide, try apt install\n    python3-xyz, where xyz is the package you are trying to\n    install.\n    \n    If you wish to install a non-Debian-packaged Python package,\n    create a virtual environment using python3 -m venv path/to/venv.\n    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make\n    sure you have python3-full installed.\n    \n    If you wish to install a non-Debian packaged Python application,\n    it may be easiest to use pipx install xyz, which will manage a\n    virtual environment for you. Make sure you have pipx installed.\n    \n    See /usr/share/doc/python3.12/README.venv for more information.\n\nnote: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.\nhint: See PEP 668 for the detailed specification.\n"
+ },
+ {
+  "id": "python_module",
+  "cmd": "python3 -c 'import nosuchmodule_xyz'",
+  "code": 1,
+  "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'nosuchmodule_xyz'\n"
+ },
+ {
+  "id": "python_syntax",
+  "cmd": "python3 -c 'print(' ",
+  "code": 1,
+  "output": "  File \"<string>\", line 1\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+ },
+ {
+  "id": "python2_call",
+  "cmd": "python2 -c 'print 1'",
+  "code": 127,
+  "output": "/bin/bash: line 1: python2: command not found\n"
+ },
+ {
+  "id": "curl_refused",
+  "cmd": "curl -sS http://127.0.0.1:59999/",
+  "code": 7,
+  "output": "curl: (7) Failed to connect to 127.0.0.1 port 59999 after 0 ms: Couldn't connect to server\n"
+ },
+ {
+  "id": "curl_dns",
+  "cmd": "curl -sS http://nosuchhost.invalid/",
+  "code": 6,
+  "output": "curl: (6) Could not resolve host: nosuchhost.invalid\n"
+ },
+ {
+  "id": "wget_dns",
+  "cmd": "wget -q http://nosuchhost.invalid/",
+  "code": 4,
+  "output": ""
+ },
+ {
+  "id": "jq_parse",
+  "cmd": "jq . bad.json",
+  "code": 5,
+  "output": "jq: parse error: Invalid numeric literal at line 1, column 5\n"
+ },
+ {
+  "id": "jq_bad_filter",
+  "cmd": "jq '.[' good.json",
+  "code": 3,
+  "output": "jq: error: syntax error, unexpected end of file (Unix shell quoting issues?) at <top-level>, line 1:\n.[ \njq: 1 compile error\n"
+ },
+ {
+  "id": "sudo_noninteractive",
+  "cmd": "sudo -n true",
+  "code": 1,
+  "output": "sudo: a password is required\n"
+ },
+ {
+  "id": "apt_no_root",
+  "cmd": "apt-get install -y sl",
+  "code": 100,
+  "output": "E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)\nE: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?\n"
+ },
+ {
+  "id": "crlf_source",
+  "cmd": "bash ./crlf2.sh",
+  "code": 0,
+  "output": "one\ntwo\n"
+ },
+ {
+  "id": "space_filename",
+  "cmd": "cat s p a c e.txt",
+  "code": 1,
+  "output": "cat: s: No such file or directory\ncat: p: No such file or directory\ncat: a: No such file or directory\ncat: c: No such file or directory\ncat: e.txt: No such file or directory\n"
+ },
+ {
+  "id": "for_loop_space",
+  "cmd": "for f in $(ls); do wc -l $f; done",
+  "code": 1,
+  "output": "2 afile.txt\n1 bad.json\n2 crlf2.sh\n1 good.json\n0 sub\nwc: s: No such file or directory\nwc: p: No such file or directory\nwc: a: No such file or directory\nwc: c: No such file or directory\nwc: e.txt: No such file or directory\nwc: sub: Is a directory\n"
+ },
+ {
+  "id": "ssh_nohost",
+  "cmd": "ssh -o BatchMode=yes -o ConnectTimeout=3 nosuchhost.invalid true",
+  "code": 255,
+  "output": "ssh: Could not resolve hostname nosuchhost.invalid: Name or service not known\n"
+ },
+ {
+  "id": "grep_binary",
+  "cmd": "grep -q x /bin/ls; echo rc=$?",
+  "code": 0,
+  "output": "rc=0\n"
+ },
+ {
+  "id": "cmd_subst_backtick",
+  "cmd": "echo `nosuchcmd_abc`",
+  "code": 0,
+  "output": "\n/bin/bash: line 1: nosuchcmd_abc: command not found\n"
+ },
+ {
+  "id": "tar_gz_wrong_flag",
+  "cmd": "tar -xf good.json",
+  "code": 2,
+  "output": "tar: This does not look like a tar archive\ntar: Exiting with failure status due to previous errors\n"
+ },
+ {
+  "id": "nc_missing",
+  "cmd": "nc -z 127.0.0.1 1",
+  "code": 1,
+  "output": ""
+ },
+ {
+  "id": "systemctl_user",
+  "cmd": "systemctl status nosuchservice.service",
+  "code": 4,
+  "output": "Unit nosuchservice.service could not be found.\n"
+ },
+ {
+  "id": "npm_no_pkg",
+  "cmd": "npm run nosuchscript",
+  "code": 254,
+  "output": "npm error code ENOENT\nnpm error syscall open\nnpm error path /tmp/shellkb-repro2-dwoma1tk/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/tmp/shellkb-repro2-dwoma1tk/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: /home/sam/.npm/_logs/2026-08-19T20_37_10_932Z-debug-0.log\n"
+ },
+ {
+  "id": "node_module",
+  "cmd": "node -e \"require('nosuchmod_xyz')\"",
+  "code": 1,
+  "output": "node:internal/modules/cjs/loader:1459\n  throw err;\n  ^\n\nError: Cannot find module 'nosuchmod_xyz'\nRequire stack:\n- /tmp/shellkb-repro2-dwoma1tk/[eval]\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)\n    at Module._load (node:internal/modules/cjs/loader:1242:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.require (node:internal/modules/cjs/loader:1556:12)\n    at require (node:internal/modules/helpers:152:16)\n    at [eval]:1:1\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:451:12 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [ '/tmp/shellkb-repro2-dwoma1tk/[eval]' ]\n}\n\nNode.js v24.14.0\n"
+ },
+ {
+  "id": "port_in_use",
+  "cmd": "python3 -c \"import socket;s=socket.socket();s.bind(('127.0.0.1',1))\"",
+  "code": 1,
+  "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied\n"
+ },
+ {
+  "id": "text_file_busy",
+  "cmd": "cp /bin/ls /proc/self/exe",
+  "code": 1,
+  "output": "cp: cannot create regular file '/proc/self/exe': Permission denied\n"
+ },
+ {
+  "id": "cd_subshell",
+  "cmd": "(cd sub); pwd; ls deep.txt",
+  "code": 2,
+  "output": "/tmp/shellkb-repro2-dwoma1tk\nls: cannot access 'deep.txt': No such file or directory\n"
+ },
+ {
+  "id": "xargs_spaces",
+  "cmd": "ls | xargs wc -l",
+  "code": 123,
+  "output": "      2 afile.txt\n      1 bad.json\n      2 crlf2.sh\n      1 good.json\n      0 sub\n      6 total\nwc: s: No such file or directory\nwc: p: No such file or directory\nwc: a: No such file or directory\nwc: c: No such file or directory\nwc: e.txt: No such file or directory\nwc: sub: Is a directory\n"
+ },
+ {
+  "id": "find_xargs_spaces",
+  "cmd": "find . -name '*.txt' | xargs wc -l",
+  "code": 123,
+  "output": " 2 ./afile.txt\n 1 ./sub/deep.txt\n 3 total\nwc: ./s: No such file or directory\nwc: p: No such file or directory\nwc: a: No such file or directory\nwc: c: No such file or directory\nwc: e.txt: No such file or directory\n"
+ },
+ {
+  "id": "df_bad",
+  "cmd": "df --nosuch",
+  "code": 1,
+  "output": "df: unrecognized option '--nosuch'\nTry 'df --help' for more information.\n"
+ },
+ {
+  "id": "timeout_kill",
+  "cmd": "timeout 1 sleep 5",
+  "code": 124,
+  "output": ""
+ },
+ {
+  "id": "head_pipe_sigpipe",
+  "cmd": "cat /usr/share/dict/words 2>/dev/null | head -1; exit ${PIPESTATUS[0]}",
+  "code": 141,
+  "output": "A\n"
+ },
+ {
+  "id": "bc_missing",
+  "cmd": "echo '1+1' | bc",
+  "code": 0,
+  "output": "2\n"
+ },
+ {
+  "id": "realpath_missing_file",
+  "cmd": "realpath nosuch.txt",
+  "code": 0,
+  "output": "/tmp/shellkb-repro2-dwoma1tk/nosuch.txt\n"
+ },
+ {
+  "id": "stat_missing",
+  "cmd": "stat nosuch.txt",
+  "code": 1,
+  "output": "stat: cannot statx 'nosuch.txt': No such file or directory\n"
+ },
+ {
+  "id": "ps_bad_flag",
+  "cmd": "ps --nosuchflag",
+  "code": 1,
+  "output": "error: unknown gnu long option\n\nUsage:\n ps [options]\n\n Try 'ps --help <simple|list|output|threads|misc|all>'\n  or 'ps --help <s|l|o|t|m|a>'\n for additional help text.\n\nFor more details see ps(1).\n"
+ },
+ {
+  "id": "date_bad_fmt",
+  "cmd": "date -d 'not a date'",
+  "code": 1,
+  "output": "date: invalid date 'not a date'\n"
+ },
+ {
+  "id": "openssl_missing_file",
+  "cmd": "openssl x509 -in nosuch.pem",
+  "code": 1,
+  "output": "Could not open file or uri for loading certificate from nosuch.pem\n804B24DE6B750000:error:16000069:STORE routines:ossl_store_get0_loader_int:unregistered scheme:../crypto/store/store_register.c:237:scheme=file\n804B24DE6B750000:error:80000002:system library:file_open:No such file or directory:../providers/implementations/storemgmt/file_store.c:267:calling stat(nosuch.pem)\nUnable to load certificate\n"
+ },
+ {
+  "id": "crlf_run",
+  "cmd": "./crlf3.sh",
+  "code": 127,
+  "output": "/bin/bash: line 1: ./crlf3.sh: cannot execute: required file not found\n"
+ },
+ {
+  "id": "crlf_bash",
+  "cmd": "bash crlf3.sh",
+  "code": 0,
+  "output": "done\nls: invalid option -- '\n'\nTry 'ls --help' for more information.\n"
+ },
+ {
+  "id": "git_no_upstream",
+  "cmd": "cd repo && git push",
+  "code": 128,
+  "output": "fatal: No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>\n\n"
+ },
+ {
+  "id": "git_merge_conflict",
+  "cmd": "cd repo && git merge other",
+  "code": 1,
+  "output": "Auto-merging f.txt\nCONFLICT (content): Merge conflict in f.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n"
+ },
+ {
+  "id": "git_commit_nothing",
+  "cmd": "cd repo && git commit -m x",
+  "code": 128,
+  "output": "U\tf.txt\nerror: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.\n"
+ },
+ {
+  "id": "git_checkout_nobranch",
+  "cmd": "cd repo && git checkout nosuchbranch",
+  "code": 1,
+  "output": "error: pathspec 'nosuchbranch' did not match any file(s) known to git\n"
+ },
+ {
+  "id": "git_pull_noremote",
+  "cmd": "cd repo && git pull",
+  "code": 128,
+  "output": "error: Pulling is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.\n"
+ },
+ {
+  "id": "git_add_missing",
+  "cmd": "cd repo && git add nosuchfile.txt",
+  "code": 128,
+  "output": "fatal: pathspec 'nosuchfile.txt' did not match any files\n"
+ },
+ {
+  "id": "git_bad_flag",
+  "cmd": "cd repo && git log --nosuchflag",
+  "code": 128,
+  "output": "fatal: unrecognized argument: --nosuchflag\n"
+ },
+ {
+  "id": "git_rm_untracked",
+  "cmd": "cd repo && git rm untracked.txt",
+  "code": 128,
+  "output": "fatal: pathspec 'untracked.txt' did not match any files\n"
+ },
+ {
+  "id": "git_clone_bad",
+  "cmd": "git clone https://nosuchhost.invalid/x.git",
+  "code": 128,
+  "output": "Cloning into 'x'...\nfatal: unable to access 'https://nosuchhost.invalid/x.git/': Could not resolve host: nosuchhost.invalid\n"
+ },
+ {
+  "id": "git_detached_commit",
+  "cmd": "cd repo && git checkout -q HEAD~0 2>/dev/null; git branch --show-current",
+  "code": 0,
+  "output": "f.txt: needs merge\nmaster\n"
+ },
+ {
+  "id": "git_stash_empty",
+  "cmd": "cd repo && git stash pop",
+  "code": 1,
+  "output": "No stash entries found.\n"
+ },
+ {
+  "id": "make_bad_target",
+  "cmd": "cd repo && printf 'all:\\n\\techo hi\\n' > Makefile && make nosuchtarget",
+  "code": 2,
+  "output": "make: *** No rule to make target 'nosuchtarget'.  Stop.\n"
+ },
+ {
+  "id": "make_tab_error",
+  "cmd": "cd repo && printf 'all:\\n    echo hi\\n' > Makefile2 && make -f Makefile2",
+  "code": 2,
+  "output": "Makefile2:2: *** missing separator.  Stop.\n"
+ },
+ {
+  "id": "cd_subshell_target_missing",
+  "cmd": "(cd /nosuchdir && make)",
+  "code": 1,
+  "output": "/bin/bash: line 1: cd: /nosuchdir: No such file or directory\n"
+ },
+ {
+  "id": "cd_subshell_both_missing",
+  "cmd": "(cd nosuchsub); ls x.txt",
+  "code": 2,
+  "output": "/bin/bash: line 1: cd: nosuchsub: No such file or directory\nls: cannot access 'x.txt': No such file or directory\n"
+ },
+ {
+  "id": "cd_subshell_lost_cwd",
+  "cmd": "(cd adir); cat nested.txt",
+  "code": 1,
+  "output": "cat: nested.txt: No such file or directory\n"
+ }
+]

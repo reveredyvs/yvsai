@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Slow gate: `make check` before anything leaves the machine.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+# A hook inherits GIT_DIR and its kind, which would point the suite's own
+# git commands at this repository.
+while IFS= read -r _var; do unset "$_var"; done < <(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p')
+
+if ! make check; then
+    echo "pre-push: check failed, push blocked." >&2
+    exit 1
+fi

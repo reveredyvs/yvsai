@@ -1,0 +1,23 @@
+{
+  "_readme": "What the full opening screen says is new, once per version (banner auto). Three lines a version at most, each under forty cells: the box's column crops the rest.",
+  "0.4.1": [
+    "key checks and model lists on Ubuntu",
+    "the package is now yvsagent on npm",
+    "every command opens a picker"
+  ],
+  "0.4.0": [
+    "the package is now yvsagent on npm",
+    "every command opens a picker",
+    "workflows, voice and a phone daemon"
+  ],
+  "0.3.8": [
+    "starts in under a second with plugins",
+    "new plugins, MCP and skills load live",
+    "/feedback status shows replies"
+  ],
+  "0.3.7": [
+    "/doctor checks the install, names fixes",
+    "/feedback sends a report you see first",
+    "plugins install from npm, files only"
+  ]
+}

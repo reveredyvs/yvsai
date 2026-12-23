@@ -1,0 +1,13 @@
+yvsai
+Copyright 2026 reveredyvs
+
+This product includes the following third-party work.
+
+Skills in src/yvsai/data/skills/, except `yvsai` and `workflows`, are from
+the Superpowers collection, copyright (c) 2025 Jesse Vincent, used under the
+MIT License. Each folder carries its LICENSE.txt.
+
+src/yvsai/data/shell.json.gz holds one-line command summaries generated from
+the documentation of the packages named in tools/build_shellkb_clean.sh.
+
+tests/fixtures/pictures/photo.png is a NASA photograph in the public domain.

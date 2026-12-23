@@ -1,0 +1,590 @@
+[
+ {
+  "slug": "small-commits",
+  "kind": "rule",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Working rule: small commits, agreed for the whole project and kept in every branch since"
+ },
+ {
+  "slug": "tests-before-merge",
+  "kind": "rule",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Working rule: tests before merge, agreed for the whole project and kept in every branch since"
+ },
+ {
+  "slug": "ask-before-schema-changes",
+  "kind": "rule",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Working rule: ask before schema changes, agreed for the whole project and kept in every branch since"
+ },
+ {
+  "slug": "plain-error-messages",
+  "kind": "rule",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Working rule: plain error messages, agreed for the whole project and kept in every branch since"
+ },
+ {
+  "slug": "no-new-dependencies",
+  "kind": "rule",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Working rule: no new dependencies, agreed for the whole project and kept in every branch since"
+ },
+ {
+  "slug": "review-own-diff",
+  "kind": "rule",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Working rule: review own diff, agreed for the whole project and kept in every branch since"
+ },
+ {
+  "slug": "ordersmcp-deploy-facts",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp deploy facts: http transport behind the proxy, one process, health check on the root path"
+ },
+ {
+  "slug": "ordersmcp-pydantic-aliased-fields",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Pydantic v2 alias on a model field: set populate_by_name, or the alias is the only name accepted"
+ },
+ {
+  "slug": "ordersmcp-pydantic-serializers",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Pydantic v2 serializers: a decimal is written as a string unless the model says how to write it"
+ },
+ {
+  "slug": "ordersmcp-cart-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Cart work in ORDERSmcp: run the cart suite first, then the smoke check against the staging copy of t"
+ },
+ {
+  "slug": "ordersmcp-cart-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Cart snag: an empty cart list came back as null, so the page has to treat null and an empty array al"
+ },
+ {
+  "slug": "cart-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp cart decision: keep one table per region and join at read time, since the totals differ by"
+ },
+ {
+  "slug": "ordersmcp-checkout-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the checkout form takes three edits: the schema, the serializer and the empty-stat"
+ },
+ {
+  "slug": "ordersmcp-checkout-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Checkout snag: an empty checkout list came back as null, so the page has to treat null and an empty "
+ },
+ {
+  "slug": "checkout-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp checkout decision: keep one table per region and join at read time, since the totals diffe"
+ },
+ {
+  "slug": "ordersmcp-invoice-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Invoice work in ORDERSmcp: run the invoice suite first, then the smoke check against the staging cop"
+ },
+ {
+  "slug": "ordersmcp-invoice-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Invoice snag: an empty invoice list came back as null, so the page has to treat null and an empty ar"
+ },
+ {
+  "slug": "invoice-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp invoice decision: keep one table per region and join at read time, since the totals differ"
+ },
+ {
+  "slug": "ordersmcp-refund-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the refund form takes three edits: the schema, the serializer and the empty-state "
+ },
+ {
+  "slug": "ordersmcp-refund-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Refund snag: an empty refund list came back as null, so the page has to treat null and an empty arra"
+ },
+ {
+  "slug": "refund-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp refund decision: keep one table per region and join at read time, since the totals differ "
+ },
+ {
+  "slug": "ordersmcp-search-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Search work in ORDERSmcp: run the search suite first, then the smoke check against the staging copy "
+ },
+ {
+  "slug": "ordersmcp-search-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Search snag: an empty search list came back as null, so the page has to treat null and an empty arra"
+ },
+ {
+  "slug": "search-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp search decision: keep one table per region and join at read time, since the totals differ "
+ },
+ {
+  "slug": "ordersmcp-coupon-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the coupon form takes three edits: the schema, the serializer and the empty-state "
+ },
+ {
+  "slug": "ordersmcp-coupon-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Coupon snag: an empty coupon list came back as null, so the page has to treat null and an empty arra"
+ },
+ {
+  "slug": "coupon-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp coupon decision: keep one table per region and join at read time, since the totals differ "
+ },
+ {
+  "slug": "ordersmcp-inventory-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Inventory work in ORDERSmcp: run the inventory suite first, then the smoke check against the staging"
+ },
+ {
+  "slug": "ordersmcp-inventory-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Inventory snag: an empty inventory list came back as null, so the page has to treat null and an empt"
+ },
+ {
+  "slug": "inventory-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp inventory decision: keep one table per region and join at read time, since the totals diff"
+ },
+ {
+  "slug": "ordersmcp-warehouse-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the warehouse form takes three edits: the schema, the serializer and the empty-sta"
+ },
+ {
+  "slug": "ordersmcp-warehouse-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Warehouse snag: an empty warehouse list came back as null, so the page has to treat null and an empt"
+ },
+ {
+  "slug": "warehouse-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp warehouse decision: keep one table per region and join at read time, since the totals diff"
+ },
+ {
+  "slug": "ordersmcp-shipping-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Shipping work in ORDERSmcp: run the shipping suite first, then the smoke check against the staging c"
+ },
+ {
+  "slug": "ordersmcp-shipping-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Shipping snag: an empty shipping list came back as null, so the page has to treat null and an empty "
+ },
+ {
+  "slug": "shipping-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp shipping decision: keep one table per region and join at read time, since the totals diffe"
+ },
+ {
+  "slug": "ordersmcp-newsletter-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the newsletter form takes three edits: the schema, the serializer and the empty-st"
+ },
+ {
+  "slug": "ordersmcp-newsletter-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Newsletter snag: an empty newsletter list came back as null, so the page has to treat null and an em"
+ },
+ {
+  "slug": "newsletter-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp newsletter decision: keep one table per region and join at read time, since the totals dif"
+ },
+ {
+  "slug": "ordersmcp-login-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Login work in ORDERSmcp: run the login suite first, then the smoke check against the staging copy of"
+ },
+ {
+  "slug": "ordersmcp-login-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Login snag: an empty login list came back as null, so the page has to treat null and an empty array "
+ },
+ {
+  "slug": "login-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp login decision: keep one table per region and join at read time, since the totals differ b"
+ },
+ {
+  "slug": "ordersmcp-password-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the password form takes three edits: the schema, the serializer and the empty-stat"
+ },
+ {
+  "slug": "ordersmcp-password-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Password snag: an empty password list came back as null, so the page has to treat null and an empty "
+ },
+ {
+  "slug": "password-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp password decision: keep one table per region and join at read time, since the totals diffe"
+ },
+ {
+  "slug": "ordersmcp-upload-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Upload work in ORDERSmcp: run the upload suite first, then the smoke check against the staging copy "
+ },
+ {
+  "slug": "ordersmcp-upload-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Upload snag: an empty upload list came back as null, so the page has to treat null and an empty arra"
+ },
+ {
+  "slug": "upload-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp upload decision: keep one table per region and join at read time, since the totals differ "
+ },
+ {
+  "slug": "ordersmcp-thumbnail-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the thumbnail form takes three edits: the schema, the serializer and the empty-sta"
+ },
+ {
+  "slug": "ordersmcp-thumbnail-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Thumbnail snag: an empty thumbnail list came back as null, so the page has to treat null and an empt"
+ },
+ {
+  "slug": "thumbnail-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp thumbnail decision: keep one table per region and join at read time, since the totals diff"
+ },
+ {
+  "slug": "ordersmcp-currency-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Currency work in ORDERSmcp: run the currency suite first, then the smoke check against the staging c"
+ },
+ {
+  "slug": "ordersmcp-currency-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Currency snag: an empty currency list came back as null, so the page has to treat null and an empty "
+ },
+ {
+  "slug": "currency-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp currency decision: keep one table per region and join at read time, since the totals diffe"
+ },
+ {
+  "slug": "ordersmcp-tax-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the tax form takes three edits: the schema, the serializer and the empty-state tex"
+ },
+ {
+  "slug": "ordersmcp-tax-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Tax snag: an empty tax list came back as null, so the page has to treat null and an empty array alik"
+ },
+ {
+  "slug": "tax-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp tax decision: keep one table per region and join at read time, since the totals differ by "
+ },
+ {
+  "slug": "ordersmcp-webhook-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Webhook work in ORDERSmcp: run the webhook suite first, then the smoke check against the staging cop"
+ },
+ {
+  "slug": "ordersmcp-webhook-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Webhook snag: an empty webhook list came back as null, so the page has to treat null and an empty ar"
+ },
+ {
+  "slug": "webhook-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp webhook decision: keep one table per region and join at read time, since the totals differ"
+ },
+ {
+  "slug": "ordersmcp-payment-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the payment form takes three edits: the schema, the serializer and the empty-state"
+ },
+ {
+  "slug": "ordersmcp-payment-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Payment snag: an empty payment list came back as null, so the page has to treat null and an empty ar"
+ },
+ {
+  "slug": "payment-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp payment decision: keep one table per region and join at read time, since the totals differ"
+ },
+ {
+  "slug": "ordersmcp-export-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Export work in ORDERSmcp: run the export suite first, then the smoke check against the staging copy "
+ },
+ {
+  "slug": "ordersmcp-export-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Export snag: an empty export list came back as null, so the page has to treat null and an empty arra"
+ },
+ {
+  "slug": "export-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp export decision: keep one table per region and join at read time, since the totals differ "
+ },
+ {
+  "slug": "ordersmcp-admin-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the admin form takes three edits: the schema, the serializer and the empty-state t"
+ },
+ {
+  "slug": "ordersmcp-admin-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Admin snag: an empty admin list came back as null, so the page has to treat null and an empty array "
+ },
+ {
+  "slug": "admin-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp admin decision: keep one table per region and join at read time, since the totals differ b"
+ },
+ {
+  "slug": "ordersmcp-review-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Review work in ORDERSmcp: run the review suite first, then the smoke check against the staging copy "
+ },
+ {
+  "slug": "ordersmcp-review-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Review snag: an empty review list came back as null, so the page has to treat null and an empty arra"
+ },
+ {
+  "slug": "review-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp review decision: keep one table per region and join at read time, since the totals differ "
+ },
+ {
+  "slug": "ordersmcp-wishlist-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the wishlist form takes three edits: the schema, the serializer and the empty-stat"
+ },
+ {
+  "slug": "ordersmcp-wishlist-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Wishlist snag: an empty wishlist list came back as null, so the page has to treat null and an empty "
+ },
+ {
+  "slug": "wishlist-region-tables",
+  "kind": "fact",
+  "tier": "durable",
+  "pinned": false,
+  "head": "ORDERSmcp wishlist decision: keep one table per region and join at read time, since the totals diffe"
+ },
+ {
+  "slug": "ordersmcp-sitemap-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Sitemap work in ORDERSmcp: run the sitemap suite first, then the smoke check against the staging cop"
+ },
+ {
+  "slug": "ordersmcp-sitemap-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Sitemap snag: an empty sitemap list came back as null, so the page has to treat null and an empty ar"
+ },
+ {
+  "slug": "ordersmcp-session-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the session form takes three edits: the schema, the serializer and the empty-state"
+ },
+ {
+  "slug": "ordersmcp-session-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Session snag: an empty session list came back as null, so the page has to treat null and an empty ar"
+ },
+ {
+  "slug": "ordersmcp-queue-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Queue work in ORDERSmcp: run the queue suite first, then the smoke check against the staging copy of"
+ },
+ {
+  "slug": "ordersmcp-queue-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Queue snag: an empty queue list came back as null, so the page has to treat null and an empty array "
+ },
+ {
+  "slug": "ordersmcp-cache-checks",
+  "kind": "howto",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Adding a field to the cache form takes three edits: the schema, the serializer and the empty-state t"
+ },
+ {
+  "slug": "ordersmcp-cache-empty-list",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Cache snag: an empty cache list came back as null, so the page has to treat null and an empty array "
+ },
+ {
+  "slug": "report-timezone",
+  "kind": "snag",
+  "tier": "durable",
+  "pinned": false,
+  "head": "Reports are written in the timezone the user set, never in UTC"
+ }
+]
